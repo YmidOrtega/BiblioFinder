@@ -1,97 +1,52 @@
-# BiblioFinder 📚
+# BiblioFinder
 
-BiblioFinder es una aplicación de línea de comandos desarrollada en Java con Spring Boot, orientada a la exploración y gestión de libros y autores utilizando la API pública de [Gutendex](https://gutendex.com/books/). Permite buscar libros, registrar autores, consultar historial de búsquedas y filtrar autores por año de nacimiento, todo desde una interfaz sencilla y poderosa.
+**A console catalog of public-domain books.** It searches Project Gutenberg through the Gutendex API, saves
+the book you pick and its author in PostgreSQL, and answers questions about what you saved. Built with
+Spring Boot for the Alura Latam programming challenge.
 
----
+> A learning project: a first look at Spring Data JPA, entity relationships and consuming a REST API.
 
-## Características principales
+## How it works
 
-- 🔍 **Búsqueda de libros por nombre:**  
-  Ingresa el título de un libro y explora los resultados obtenidos desde la API de Gutendex. Selecciona el libro deseado para almacenarlo en tu base de datos local, junto con su información de autor.
+The menu offers:
 
-- 🕑 **Historial de libros buscados:**  
-  Accede rápidamente al listado de todos los libros que has consultado y guardado durante tu sesión.
+1. **Search a book by title.** The title goes to Gutendex; you pick one of the results and it is stored
+   with its author.
+2. **Books searched so far**, from the database.
+3. **Registered authors.**
+4. **Authors born in a given year.** An exact birth year, not authors alive that year.
+5. **Books by language.** Listed in the menu, not implemented.
+6. **Exit.**
 
-- 👤 **Gestión de autores registrados:**  
-  Consulta la lista completa de autores almacenados en tu base de datos, creada dinámicamente a partir de tus búsquedas.
+## Run it
 
-- 🗓️ **Búsqueda de autores por año:**  
-  Filtra y visualiza los autores registrados de acuerdo a su año de nacimiento.
+JDK 22, Maven and a PostgreSQL database named `literalura`:
 
-- 🌐 **(Próximamente) Filtrado de libros por idioma:**  
-  La interfaz ya contempla esta opción para futuras ampliaciones.
+```bash
+git clone https://github.com/YmidOrtega/BiblioFinder.git
+cd BiblioFinder/literatura
+export DB_HOST=localhost:5432 DB_USER=... DB_PASSWORD=...
+mvn spring-boot:run
+```
 
----
+Hibernate creates the tables (`ddl-auto=update`) and prints every SQL statement it runs.
 
-## Menú de opciones
-
-Al iniciar la aplicación, tendrás acceso al siguiente menú interactivo:
-
-1. **Buscar libro por su nombre**
-2. **Historial de libros buscados**
-3. **Autores registrados**
-4. **Buscar autores registrados por un año determinado**
-5. **Libros por idioma** *(en desarrollo)*
-6. **Salir*
-
----
-
-## Tecnologías utilizadas
-
-- Java 17+
-- Spring Boot
-- JPA / Hibernate (persistencia de datos)
-- API Gutendex (libros de dominio público)
-- Maven
-
----
-
-## Instalación y ejecución
-
-1. **Clona el repositorio:**
-    ```bash
-    git clone https://github.com/YmidOrtega/LiterAlura.git
-    cd LiterAlura
-    ```
-
-2. **Configuración de la base de datos:**  
-    Modifica las propiedades de conexión en `src/main/resources/application.properties` según tu entorno.
-
-3. **Compila y ejecuta el proyecto:**
-    ```bash
-    mvn clean install
-    mvn spring-boot:run
-    ```
-
-4. **¡Listo!**  
-    Interactúa con el menú desde la terminal.
-
----
-
-## Estructura del proyecto
+## Project layout
 
 ```
-literatura/
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/aluracursos/challenge/literatura/
-│       │       ├── principal/   # Lógica de menú y flujo principal
-│       │       ├── models/      # Modelos de dominio (Libro, Autor, etc.)
-│       │       ├── repository/  # Interfaces de persistencia
-│       │       └── services/    # Servicios de consumo API y conversión
-└── README.md
+literatura/src/main/java/com/aluracursos/challenge/literatura/
+├── principal/    The menu and its flow
+├── models/       Book and Author entities, and the records the JSON maps to
+├── repository/   Spring Data repositories and their queries
+└── services/     The HTTP request and the JSON converter
 ```
 
 ---
 
-## Créditos
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/plate-dark.svg" />
+  <img src="docs/img/plate-light.svg" alt="Plate: BiblioFinder, handbuilt by Ymid Ortega, Java 22, Spring Boot 3.3, PostgreSQL, Alura Latam challenge, 2024. Serial: the Gutendex request for Don Quijote" width="880" />
+</picture>
 
-Proyecto desarrollado para el Challenge de Alura Latam.
-
-Autor: Ymid Ortega  
-API utilizada: [Gutendex](https://gutendex.com/books/)
-
----
-
-¡Explora, aprende y redescubre la literatura con **BiblioFinder**!
+<sub>The serial is the request a search for "don quijote" sends, as `Principal` builds it with
+`URLEncoder`. By [Ymid Ortega](https://github.com/YmidOrtega).</sub>

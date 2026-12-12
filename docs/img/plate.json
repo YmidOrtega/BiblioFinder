@@ -1,0 +1,8 @@
+{
+  "kind": "tag",
+  "out": "plate",
+  "name": "BiblioFinder",
+  "spec": "JAVA 22  ·  SPRING BOOT 3.3  ·  POSTGRESQL  ·  ALURA LATAM CHALLENGE  ·  2024",
+  "serial_label": "SERIAL  ·  GET",
+  "serial": "https://gutendex.com/books/?search=don+quijote"
+}
