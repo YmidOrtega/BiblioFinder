@@ -44,9 +44,10 @@ literatura/src/main/java/com/aluracursos/challenge/literatura/
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/plate-dark.svg" />
-  <img src="docs/img/plate-light.svg" alt="Plate: BiblioFinder, handbuilt by Ymid Ortega, Java 22, Spring Boot 3.3, PostgreSQL, Alura Latam challenge, 2024. Serial: the Gutendex request for Don Quijote" width="880" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/seal-dark.svg" />
+  <img src="docs/img/seal-light.svg" alt="Seal: BiblioFinder, handbuilt by Ymid, Java 22, Spring Boot 3.3, PostgreSQL, Alura Latam challenge, 2024. Serial: the Gutendex request for Don Quijote" width="880" />
 </picture>
 
 <sub>The serial is the request a search for "don quijote" sends, as `Principal` builds it with
-`URLEncoder`. By [Ymid Ortega](https://github.com/YmidOrtega).</sub>
+`URLEncoder`.
+Each tick of the ring is a character of it. By [Ymid Ortega](https://github.com/YmidOrtega).</sub>
